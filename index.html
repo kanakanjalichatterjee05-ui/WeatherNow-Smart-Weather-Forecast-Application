@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeatherNow – Smart Weather Forecast</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-clear">
+  <div class="container">
+
+    <!-- Header: title, theme and unit toggles -->
+    <header class="topbar">
+      <h1>🌤️ WeatherNow</h1>
+      <div class="toggles">
+        <button id="unitBtn" class="chip-btn" aria-label="Switch temperature unit">°C</button>
+        <button id="themeBtn" class="chip-btn" aria-label="Switch light or dark theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- Search area -->
+    <section class="search-area">
+      <div class="search-row">
+        <input id="cityInput" type="text" placeholder="Search a city…" autocomplete="off" aria-label="City name">
+        <button id="searchBtn" class="primary-btn">Search</button>
+      </div>
+      <ul id="suggestions" class="suggestions" hidden></ul>
+      <div class="search-row">
+        <button id="locBtn" class="chip-btn wide">📍 Use My Current Location</button>
+        <button id="refreshBtn" class="chip-btn wide">🔄 Refresh Weather</button>
+      </div>
+      <div id="recent" class="chips"></div>
+      <div id="favourites" class="chips"></div>
+    </section>
+
+    <!-- Messages: loading and errors -->
+    <div id="loading" class="message" hidden>Loading weather…</div>
+    <div id="error" class="message error" hidden></div>
+    <div id="welcome" class="message">Search for a city or use your location to see real-time weather.</div>
+
+    <!-- Weather content (hidden until data arrives) -->
+    <main id="weather" hidden>
+      <section class="card current">
+        <div class="current-head">
+          <div>
+            <h2 id="cityName"></h2>
+            <p id="localTime" class="muted"></p>
+          </div>
+          <button id="favBtn" class="chip-btn" aria-label="Add to favourites">☆</button>
+        </div>
+        <div class="current-main">
+          <div id="icon" class="big-icon"></div>
+          <div id="temp" class="big-temp"></div>
+        </div>
+        <p id="condition" class="condition"></p>
+        <p id="feels" class="muted"></p>
+        <p id="minmax" class="muted"></p>
+        <p id="sun" class="muted"></p>
+      </section>
+
+      <section class="details">
+        <div class="card detail"><span>💧 Humidity</span><strong id="humidity"></strong></div>
+        <div class="card detail"><span>💨 Wind speed</span><strong id="wind"></strong></div>
+        <div class="card detail"><span>🧭 Wind direction</span><strong id="windDir"></strong></div>
+        <div class="card detail"><span>⏲️ Pressure</span><strong id="pressure"></strong></div>
+        <div class="card detail"><span>☁️ Cloud cover</span><strong id="clouds"></strong></div>
+        <div class="card detail"><span>👁️ Visibility</span><strong id="visibility"></strong></div>
+      </section>
+
+      <section class="card">
+        <h3>Hourly forecast</h3>
+        <div id="hourly" class="hourly"></div>
+      </section>
+
+      <section class="card">
+        <h3>5-day forecast</h3>
+        <div id="daily" class="daily"></div>
+      </section>
+
+      <p id="updated" class="muted center"></p>
+    </main>
+
+    <footer class="muted center">Weather data by Open-Meteo.com</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
